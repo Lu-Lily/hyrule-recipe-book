@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
-import RecipeTile, { Recipe } from "./components/RecipeTile";
+import RecipeTile from "./components/RecipeTile";
+import { Recipe } from "./types";
 import RecipeModal from "./components/RecipeModal";
 import { categoryClass } from "./utils";
 

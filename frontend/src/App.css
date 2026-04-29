@@ -112,7 +112,7 @@
   transition: opacity 0.2s;
 }
 .card:hover .card-accent { opacity: 1; }
-.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.card-header { display: flex; align-items: flex-start; margin-bottom: 10px; }
 .card-name { font-family: 'Cinzel', serif; font-size: 15px; color: #f0e6d3; letter-spacing: 0.05em; }
 
 /* ── Ingredient pills ── */
