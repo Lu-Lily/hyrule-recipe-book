@@ -15,7 +15,7 @@ export default function App() {
   const [filter, setFilter] = useState<string>("All");
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/api/recipes`)
+    fetch("/api/recipes")
       .then(res => res.json())
       .then((data: Recipe[]) => {
         setRecipes(data);
