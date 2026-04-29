@@ -1,6 +1,12 @@
 import { categoryClass } from "../utils";
+import { Recipe } from "../types";
 
-const RecipeModal = ({ recipe, onClose }) => {
+interface RecipeModalProps {
+  recipe: Recipe | null;
+  onClose: () => void;
+}
+
+const RecipeModal = ({ recipe, onClose }: RecipeModalProps) => {
   if (!recipe) return null;
   const catClass = categoryClass(recipe.category);
 

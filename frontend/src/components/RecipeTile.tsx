@@ -1,6 +1,12 @@
 import { categoryClass } from "../utils";
+import { Recipe } from "../types";
 
-const RecipeTile = ({ recipe, onClick }) => {
+interface RecipeTileProps {
+  recipe: Recipe;
+  onClick: (recipe: Recipe) => void;
+}
+
+const RecipeTile = ({ recipe, onClick }: RecipeTileProps) => {
   const catClass = categoryClass(recipe.category);
 
   return (

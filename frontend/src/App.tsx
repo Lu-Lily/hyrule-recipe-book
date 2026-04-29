@@ -1,34 +1,35 @@
 import { useState, useEffect } from "react";
 import "./App.css";
-import RecipeTile from "./components/RecipeTile.tsx";
-import RecipeModal from "./components/RecipeModal.tsx";
+import RecipeTile from "./components/RecipeTile";
+import { Recipe } from "./types";
+import RecipeModal from "./components/RecipeModal";
 import { categoryClass } from "./utils";
 
-const CATEGORIES = ["All", "Vegetable", "Seafood", "Meat", "Surf & Turf", "Monster", "Snacks", "Dessert"];
+const CATEGORIES: string[] = ["All", "Vegetable", "Seafood", "Meat", "Surf & Turf", "Monster", "Snacks", "Dessert"];
 
 export default function App() {
-  const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [search, setSearch] = useState("");
-  const [selected, setSelected] = useState(null);
-  const [filter, setFilter] = useState("All");
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState<string>("");
+  const [selected, setSelected] = useState<Recipe | null>(null);
+  const [filter, setFilter] = useState<string>("All");
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/api/recipes`)
+    fetch("/api/recipes")
       .then(res => res.json())
-      .then(data => {
+      .then((data: Recipe[]) => {
         setRecipes(data);
         setLoading(false);
       })
-      .catch(err => {
+      .catch((err: Error) => {
         console.error(err);
         setError("Failed to load recipes. Is the Flask server running?");
         setLoading(false);
       });
   }, []);
 
-  const filtered = recipes.filter(r =>
+  const filtered: Recipe[] = recipes.filter(r =>
     (filter === "All" || r.category === filter) &&
     r.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -36,7 +37,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-          <h1 className="header-title">Hyrule Recipe Book</h1>
+        <h1 className="header-title">Hyrule Recipe Book</h1>
         <p className="header-count">
           {loading ? "Loading..." : `${recipes.length} recipes discovered`}
         </p>
